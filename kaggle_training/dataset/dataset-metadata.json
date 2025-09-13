@@ -1,0 +1,20 @@
+{
+  "title": "Arceus Chess AI Training Dataset",
+  "id": "yourusername/arceus-chess-ai",
+  "licenses": [
+    {
+      "name": "MIT"
+    }
+  ],
+  "subtitle": "Advanced Chess AI Training Components",
+  "description": "Complete training dataset for Project Arceus chess AI including neural networks, self-play training, and MCTS implementation. Optimized for Kaggle GPU training environment.",
+  "keywords": [
+    "chess",
+    "artificial-intelligence",
+    "neural-networks",
+    "alphazero",
+    "mcts"
+  ],
+  "collaborators": [],
+  "data": []
+}

@@ -1,0 +1,35 @@
+[package]
+name = "arceus-minimal-engine"
+version = "8.0.0"
+edition = "2021"
+authors = ["Project Arceus Team"]
+description = "Minimal high-performance chess engine core for Phase 8"
+license = "MIT"
+repository = "https://github.com/project-arceus/chess-engine"
+keywords = ["chess", "engine", "game", "ai", "performance"]
+categories = ["games", "algorithms"]
+
+[lib]
+name = "arceus_minimal"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Core dependencies - minimal set for working engine
+libc = "0.2"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[[bench]]
+name = "engine_benchmark"
+harness = false

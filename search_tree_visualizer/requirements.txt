@@ -1,0 +1,39 @@
+# Chess Search Tree Visualizer Backend Requirements
+
+# Core web framework and server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+
+# Chess library
+python-chess==1.999
+
+# Data handling and serialization
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# Async and concurrency - Fixed compatibility versions
+anyio==4.2.0
+paho-mqtt==1.6.1
+asyncio-mqtt==0.13.0
+aiofiles==23.2.1
+
+# Utilities
+python-dotenv==1.0.0
+click==8.1.7
+
+# Development and testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# Optional: For enhanced logging and monitoring
+structlog==23.2.0
+prometheus-client==0.19.0
+
+# Optional: For data export formats
+pandas==2.1.4
+numpy==1.25.2
+
+# Additional dependencies for compatibility
+exceptiongroup==1.2.0

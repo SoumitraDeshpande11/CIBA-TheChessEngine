@@ -1,0 +1,18 @@
+{
+  "total_positions": 374,
+  "evaluation_stats": {
+    "mean": -0.5439893048128341,
+    "min": -67.774,
+    "max": 127.12800000000001
+  },
+  "phase_distribution": {
+    "opening": 125,
+    "middlegame": 249
+  },
+  "source_distribution": {
+    "tactical": 125,
+    "random_play": 124,
+    "random_opening": 117,
+    "theoretical": 8
+  }
+}

@@ -1,0 +1,224 @@
+[
+  {
+    "fen": "r1bqkb1r/ppp1pppp/2n2n2/3p4/8/3PPN2/PPP2PPP/RNBQKB1R w KQkq - 3 4",
+    "evaluation": 5.746,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnb1kbr1/pppp1ppp/3p4/6q1/8/2PPP1P1/PP1K1P1P/R1BQ1BNR b q - 0 8",
+    "evaluation": -67.182,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "1rb1kb1r/1p2nppp/2npp3/p3P3/3p4/N4PPP/P1PP4/R1Q1KBNR b KQk - 1 11",
+    "evaluation": -6.466,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "rnbq2n1/ppp1kpp1/4p1r1/3p3p/5P2/2P1P2P/PP1P2P1/RNB1KBNR w KQ - 0 8",
+    "evaluation": 4.902,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "r1bqkb1r/p2pp2p/np3p2/2p5/5p2/PP4PN/2PP2P1/RNBQK2R w kq - 0 10",
+    "evaluation": 4.936,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "r1b1kbnr/pppp4/n3p1p1/5p1p/2P2P2/5NR1/PP1PP3/RNBQKB2 w Qkq - 0 8",
+    "evaluation": 7.978,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+    "evaluation": -6.1339999999999995,
+    "phase": "opening",
+    "source": "theoretical"
+  },
+  {
+    "fen": "rnb1qbnr/pppkp3/3p3p/8/4P3/5P2/PPPPK1PP/RNBQ2NR b - - 1 9",
+    "evaluation": -6.07,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "r1bqkb1r/pppppppp/2n2n2/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "evaluation": -6.096,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/8/3PPN2/PPP2PPP/RNBQKB1R b KQkq - 1 3",
+    "evaluation": -6.072,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "Bn2k1nr/p1pp1pbp/1p2p3/8/8/1P6/P1PPPK1P/R1BQ4 b k - 0 10",
+    "evaluation": -7.23,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "evaluation": 6.112,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqk2r/ppppppb1/5n1p/6p1/8/P2P4/1PP1PPPP/RNBQKBNR w KQkq - 1 5",
+    "evaluation": 5.454,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "evaluation": 5.978,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqkbnr/ppp2ppp/3pp3/8/8/2N1PN2/PPPP1PPP/R1BQKB1R b KQkq - 1 3",
+    "evaluation": -6.256,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqkb1r/2ppp3/p6p/1p3p1p/P3P3/3P1P2/1PP3PP/RN1QKBNR b KQkq - 0 7",
+    "evaluation": -6.65,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "rnbqkb2/p2ppr2/7n/1p3pN1/1p1P4/6PP/P1PQPPBR/RN2K3 w Qq - 0 11",
+    "evaluation": 5.66,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "1nbqk2r/rp1pbp2/5B2/p2N2pp/Pp4n1/8/2PPPP1P/1R1QKBNR w Kk - 2 12",
+    "evaluation": 9.61,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "1nb1kb1r/rp1pnp2/4p3/1Pp3p1/3PP3/8/1PP2PPP/1N1QKBNR b Kk - 0 10",
+    "evaluation": -8.288,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "2bqkbn1/rpppp1p1/8/n4P1B/p1P5/N7/PP1P1PPR/R1B1K1N1 b Q - 2 10",
+    "evaluation": -5.754,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/3p4/8/8/2NP4/PPP1PPPP/R1BQKBNR b KQkq - 1 2",
+    "evaluation": -6.1579999999999995,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqkbnr/1ppp2pp/8/p4p2/P7/2P5/1P1PPP1P/RNBQKBNR w KQkq - 0 6",
+    "evaluation": 6.093999999999999,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnb2k1r/p1pp2pp/1p3p1n/3qp3/P5P1/b3PN2/RPPPBP1P/1NBQK1R1 b - - 3 11",
+    "evaluation": -10.31,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "rnbqkb1r/3ppp1p/1p6/p1p5/P1P1nPP1/1P6/3P1K1P/RNBQ1BNR w kq - 1 9",
+    "evaluation": 10.36,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+    "evaluation": 5.7379999999999995,
+    "phase": "opening",
+    "source": "theoretical"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "evaluation": -6.152,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbq1b2/pB1pp2r/4kn1p/2p1Ppp1/P4P2/7P/1PPPN1P1/R1BQK1NR w KQ - 1 12",
+    "evaluation": 6.117999999999999,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "rnb2bnr/1p1ppkp1/7p/6p1/2P5/4P1q1/PP1P1P1P/RNB1KB1R b KQ - 0 9",
+    "evaluation": -65.57600000000001,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbq1knr/pppp2pp/4pp2/8/2N3P1/2P5/1P1PPP1P/R1BQKBNR b KQ - 2 5",
+    "evaluation": -7.372000000000001,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnb1k1nr/pppp1ppp/8/2P1p3/P7/8/RP1NPKPP/2BQ1BNR b kq - 0 6",
+    "evaluation": -7.818,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "r2k1bnr/ppp1pppp/n7/8/8/PQP1Pb2/1P1P1P2/RNB1K3 b Q - 1 9",
+    "evaluation": -5.58,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rn1qkbnr/p1ppp1p1/8/5p1N/8/6P1/PPPPPP1P/RNBQK2b b Qkq - 0 6",
+    "evaluation": -5.062,
+    "phase": "middlegame",
+    "source": "tactical"
+  },
+  {
+    "fen": "rnbk1bnr/p1p1pp1p/B2p4/7p/P7/R3P3/1qPP1PP1/1NBQK1N1 b - - 1 10",
+    "evaluation": -4.416,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 2",
+    "evaluation": -6.1739999999999995,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "r3kbr1/ppp1pp1p/n6p/8/1P2p1b1/2Q2N2/P1P2PBP/1R2K2R b Kq - 1 13",
+    "evaluation": -6.6979999999999995,
+    "phase": "middlegame",
+    "source": "random_play"
+  },
+  {
+    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "evaluation": 5.936,
+    "phase": "opening",
+    "source": "random_opening"
+  },
+  {
+    "fen": "rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2",
+    "evaluation": 5.91,
+    "phase": "opening",
+    "source": "random_opening"
+  }
+]

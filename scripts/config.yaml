@@ -1,0 +1,93 @@
+# Dashboard Configuration
+
+# API Settings
+api:
+  host: '0.0.0.0'
+  port: 5000
+  debug: false
+  secret_key: 'your-secret-key-here'  # Change this in production
+  rate_limits:
+    default: ["200 per day", "50 per hour"]
+    metrics: "30 per minute"
+    reports: "10 per hour"
+  cors:
+    allowed_origins: ["http://localhost:8050"]
+    allowed_methods: ["GET", "POST"]
+    allowed_headers: ["Content-Type", "Authorization"]
+
+# Alert Thresholds
+alerts:
+  coverage_drop: 80
+  performance_degradation: 1000  # ms
+  memory_increase: 500  # MB
+  failure_increase: 5
+  quality_issues: 10
+
+# Email Notifications
+email:
+  enabled: true
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+  sender_email: your-email@gmail.com
+  sender_password: your-app-password  # Use app password for Gmail
+  recipients:
+    - team@example.com
+  notification_frequency: hourly  # Options: immediate, hourly, daily
+  alert_levels:
+    - error  # Always notify
+    - warning  # Only notify in daily summary
+
+# Dashboard Settings
+dashboard:
+  port: 8050
+  debug: false
+  refresh_interval: 30  # seconds
+  max_data_points: 1000
+  default_time_range: '7d'
+  cache_duration: 60  # seconds
+  cache_size: 32  # number of cached queries
+
+# Performance Metrics
+performance:
+  metrics:
+    - name: test_execution_time
+      threshold: 5000  # ms
+    - name: memory_usage
+      threshold: 500  # MB
+    - name: cpu_usage
+      threshold: 80  # %
+
+# Quality Metrics
+quality:
+  metrics:
+    - name: static_analysis_issues
+      threshold: 5
+    - name: memory_leaks
+      threshold: 0
+    - name: compiler_warnings
+      threshold: 10
+
+# Export Settings
+export:
+  enabled: true
+  formats:
+    - html
+    - pdf
+    - json
+    - csv
+  schedule: daily  # Options: daily, weekly, monthly
+  retention_period: 30  # days
+
+# Visualization Settings
+visualization:
+  theme: light  # Options: light, dark, auto
+  colors:
+    primary: '#007bff'
+    success: '#28a745'
+    warning: '#ffc107'
+    danger: '#dc3545'
+  plot_settings:
+    show_confidence_intervals: true
+    show_trend_lines: true
+    show_annotations: true
+    max_points: 100  # For smooth rendering 

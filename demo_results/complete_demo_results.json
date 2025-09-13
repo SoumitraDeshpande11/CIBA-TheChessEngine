@@ -1,0 +1,200 @@
+{
+  "neural_foundation": [
+    {
+      "position": "Mock Position 1",
+      "evaluation": -0.14559347643212472,
+      "eval_time": 0.0019221833913874292,
+      "prob_time": 0.0036369302319889394,
+      "move_count": 17
+    },
+    {
+      "position": "Mock Position 2",
+      "evaluation": -0.17615672739851584,
+      "eval_time": 0.0044881943228497305,
+      "prob_time": 0.0020209183283288823,
+      "move_count": 19
+    },
+    {
+      "position": "Mock Position 3",
+      "evaluation": 0.8633774327700652,
+      "eval_time": 0.0012735460864510817,
+      "prob_time": 0.008120944180132343,
+      "move_count": 12
+    },
+    {
+      "position": "Mock Position 4",
+      "evaluation": -0.9965561760421522,
+      "eval_time": 0.005022782059943535,
+      "prob_time": 0.005368848428038326,
+      "move_count": 28
+    },
+    {
+      "position": "Mock Position 5",
+      "evaluation": 0.9670003927198574,
+      "eval_time": 0.0067490979527222205,
+      "prob_time": 0.005701053583625037,
+      "move_count": 15
+    }
+  ],
+  "self_play_training": {
+    "training_time": 24.035582634850318,
+    "games_played": 39,
+    "final_loss": 0.16530027343040118,
+    "training_iterations": 6
+  },
+  "hybrid_evaluation": [
+    {
+      "position": "Mock Position 1",
+      "evaluation": 0.26008148035346745,
+      "confidence": 0.8603986273656546,
+      "position_type": "middlegame",
+      "eval_time": 0.0036724186519806637,
+      "components_used": 3
+    },
+    {
+      "position": "Mock Position 2",
+      "evaluation": 0.9609973197928721,
+      "confidence": 0.7638865659922744,
+      "position_type": "endgame",
+      "eval_time": 0.0014847505003426137,
+      "components_used": 2
+    },
+    {
+      "position": "Mock Position 3",
+      "evaluation": 0.9325984671774561,
+      "confidence": 0.5315437510783145,
+      "position_type": "opening",
+      "eval_time": 0.002299286802137562,
+      "components_used": 3
+    },
+    {
+      "position": "Mock Position 4",
+      "evaluation": 0.7077136112341258,
+      "confidence": 0.5949334761803586,
+      "position_type": "opening",
+      "eval_time": 0.004674570302890823,
+      "components_used": 4
+    },
+    {
+      "position": "Mock Position 5",
+      "evaluation": 0.5491558478533198,
+      "confidence": 0.764125419401124,
+      "position_type": "middlegame",
+      "eval_time": 0.004954636772268974,
+      "components_used": 3
+    }
+  ],
+  "complete_engine": [
+    {
+      "game": "Mock Game 1",
+      "move_time": 0.7987587469386358,
+      "analysis_time": 0.2682284717618077,
+      "evaluation": -0.274660453456669,
+      "search_method": "neural_mcts"
+    },
+    {
+      "game": "Mock Game 2",
+      "move_time": 0.6741082208647149,
+      "analysis_time": 0.23822412736594104,
+      "evaluation": 0.011726654026403827,
+      "search_method": "neural_mcts"
+    },
+    {
+      "game": "Mock Game 3",
+      "move_time": 0.8405030937686614,
+      "analysis_time": 0.30293572191440066,
+      "evaluation": 0.5708950091034266,
+      "search_method": "evaluation_based"
+    }
+  ],
+  "performance_benchmarks": {
+    "position_evaluation": {
+      "avg_time": 0.005,
+      "positions_per_second": 200
+    },
+    "move_generation": {
+      "avg_time": 0.002,
+      "moves_per_second": 500
+    },
+    "search_performance": {
+      "avg_depth": 12,
+      "nodes_per_second": 10000
+    },
+    "memory_usage": {
+      "peak_memory": 256,
+      "avg_memory": 128
+    }
+  },
+  "interactive_game": {
+    "moves": [
+      {
+        "move": "e2e3",
+        "evaluation": 0.3891396874015256,
+        "time": 0.8386085952290595
+      },
+      {
+        "move": "e3e4",
+        "evaluation": -0.3810312005092228,
+        "time": 1.7372218789690124
+      },
+      {
+        "move": "e2e3",
+        "evaluation": 0.3209742183628276,
+        "time": 1.2792835645389968
+      },
+      {
+        "move": "e3e4",
+        "evaluation": 0.18789265242218944,
+        "time": 1.7656026969391452
+      },
+      {
+        "move": "e2e3",
+        "evaluation": 0.267099066628658,
+        "time": 1.146082530424922
+      },
+      {
+        "move": "e3e4",
+        "evaluation": -0.07465843423993412,
+        "time": 1.4849719964714296
+      },
+      {
+        "move": "e2e3",
+        "evaluation": -0.23179890780371282,
+        "time": 0.8059365652573313
+      },
+      {
+        "move": "e3e4",
+        "evaluation": -0.4171552350638569,
+        "time": 0.7508994710210568
+      },
+      {
+        "move": "e2e3",
+        "evaluation": 0.13274750794561285,
+        "time": 1.0239165426920636
+      },
+      {
+        "move": "e3e4",
+        "evaluation": 0.2572744404635152,
+        "time": 1.7756906193152981
+      }
+    ],
+    "total_moves": 10,
+    "game_time": 12.608214460858315,
+    "avg_move_time": 1.2608214460858318,
+    "game_result": "*"
+  },
+  "training_pipeline": {
+    "pipeline_time": 50.61957044107102,
+    "phases_completed": 2,
+    "training_history": {
+      "self_play": {
+        "games_played": 20,
+        "latest_training_loss": 0.3
+      },
+      "evaluation": {
+        "overall": 0.65,
+        "model_size": 1500000
+      }
+    }
+  }
+}

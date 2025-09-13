@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Engine Search Tree Visualizer</title>
+
+    <!-- External libraries -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/chessboard.js@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/chessboard.js@1.0.0/dist/chessboard-1.0.0.min.css">
+
+    <!-- Custom styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            display: grid;
+            grid-template-areas:
+                "header header header"
+                "controls board tree"
+                "stats stats stats";
+            grid-template-columns: 300px 400px 1fr;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .header {
+            grid-area: header;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .connected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .controls {
+            grid-area: controls;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .board-container {
+            grid-area: board;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree-container {
+            grid-area: tree;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats {
+            grid-area: stats;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .form-row label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-row input,
+        .form-row select {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-row input {
+            margin-right: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-stop {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .btn-clear {
+            background: linear-gradient(45deg, #f39c12, #d68910);
+        }
+
+        #chessboard {
+            width: 350px;
+            height: 350px;
+            margin: 10px 0;
+        }
+
+        .move-info {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .tree-svg {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .node circle {
+            fill: #fff;
+            stroke: #3498db;
+            stroke-width: 2px;
+        }
+
+        .node.exploring circle {
+            fill: #f39c12;
+            stroke: #e67e22;
+            animation: pulse 1.5s infinite;
+        }
+
+        .node.evaluated circle {
+            fill: #2ecc71;
+            stroke: #27ae60;
+        }
+
+        .node.pruned circle {
+            fill: #e74c3c;
+            stroke: #c0392b;
+        }
+
+        .node.cutoff circle {
+            fill: #9b59b6;
+            stroke: #8e44ad;
+        }
+
+        .node.transposition circle {
+            fill: #1abc9c;
+            stroke: #16a085;
+        }
+
+        .node.quiescence circle {
+            fill: #34495e;
+            stroke: #2c3e50;
+        }
+
+        @keyframes pulse {
+            0% { r: 8; opacity: 1; }
+            50% { r: 12; opacity: 0.7; }
+            100% { r: 8; opacity: 1; }
+        }
+
+        .link {
+            fill: none;
+            stroke: #bdc3c7;
+            stroke-width: 2px;
+            transition: all 0.3s;
+        }
+
+        .link.pv-line {
+            stroke: #e74c3c;
+            stroke-width: 3px;
+        }
+
+        .node text {
+            font: 12px sans-serif;
+            text-anchor: middle;
+            pointer-events: none;
+            fill: #2c3e50;
+            font-weight: bold;
+        }
+
+        .tooltip {
+            position: absolute;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 5px;
+            pointer-events: none;
+            font-size: 12px;
+            z-index: 1000;
+            max-width: 200px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .log {
+            height: 150px;
+            overflow-y: auto;
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+
+        .log-timestamp {
+            color: #95a5a6;
+        }
+
+        .log-info {
+            color: #3498db;
+        }
+
+        .log-warning {
+            color: #f39c12;
+        }
+
+        .log-error {
+            color: #e74c3c;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-areas:
+                    "header header"
+                    "controls board"
+                    "tree tree"
+                    "stats stats";
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto 1fr auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-areas:
+                    "header"
+                    "controls"
+                    "board"
+                    "tree"
+                    "stats";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto 1fr auto;
+            }
+
+            #chessboard {
+                width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚀 Chess Engine Search Tree Visualizer</h1>
+            <div id="connection-status" class="connection-status disconnected">
+                <span id="status-indicator">●</span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls">
+            <div class="control-group">
+                <h3>🎮 Game Control</h3>
+                <div class="form-row">
+                    <label for="fen-input">Position (FEN):</label>
+                    <input type="text" id="fen-input" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1">
+                </div>
+                <div class="form-row">
+                    <label for="depth-input">Search Depth:</label>
+                    <input type="number" id="depth-input" min="1" max="15" value="6">
+                </div>
+                <div class="form-row">
+                    <label for="time-input">Time Limit (seconds):</label>
+                    <input type="number" id="time-input" min="0" max="60" step="0.1" value="5.0">
+                </div>
+                <button class="btn" id="start-search" onclick="startSearch()">🔍 Start Search</button>
+                <button class="btn btn-stop" id="stop-search" onclick="stopSearch()" disabled>⏹️ Stop Search</button>
+                <button class="btn btn-clear" onclick="clearTree()">🗑️ Clear Tree</button>
+            </div>
+
+            <div class="control-group">
+                <h3>⚙️ Engine Settings</h3>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="advanced-search" checked>
+                    <label for="advanced-search">Advanced Search</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="advanced-pruning" checked>
+                    <label for="advanced-pruning">Advanced Pruning</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="use-iid" checked>
+                    <label for="use-iid">Internal Iterative Deepening</label>
+                </div>
+                <button class="btn" onclick="updateEngineConfig()">💾 Update Config</button>
+            </div>
+
+            <div class="control-group">
+                <h3>🖥️ Visualization</h3>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="show-evaluations" checked>
+                    <label for="show-evaluations">Show Evaluations</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="show-pruned" checked>
+                    <label for="show-pruned">Show Pruned Nodes</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="auto-expand" checked>
+                    <label for="auto-expand">Auto Expand Tree</label>
+                </div>
+                <div class="form-row">
+                    <label for="animation-speed">Animation Speed:</label>
+                    <select id="animation-speed">
+                        <option value="slow">Slow</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="fast">Fast</option>
+                        <option value="instant">Instant</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chess Board -->
+        <div class="board-container">
+            <h3>📋 Current Position</h3>
+            <div id="chessboard"></div>
+            <div class="move-info">
+                <div id="current-move">No search running</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="search-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Tree Visualization -->
+        <div class="tree-container">
+            <h3>🌳 Search Tree</h3>
+            <svg class="tree-svg" id="tree-svg"></svg>
+            <div class="tooltip" id="tooltip" style="display: none;"></div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="nodes-searched">0</div>
+                    <div class="stat-label">Nodes Searched</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="search-time">0.0s</div>
+                    <div class="stat-label">Search Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="nodes-per-second">0</div>
+                    <div class="stat-label">Nodes/Second</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="depth-reached">0</div>
+                    <div class="stat-label">Depth Reached</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="best-score">0</div>
+                    <div class="stat-label">Best Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="tree-nodes">0</div>
+                    <div class="stat-label">Tree Nodes</div>
+                </div>
+            </div>
+
+            <div class="log" id="event-log"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/websocket.js"></script>
+    <script src="static/js/chessboard-handler.js"></script>
+    <script src="static/js/tree-visualizer.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

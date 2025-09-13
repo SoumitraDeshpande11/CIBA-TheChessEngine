@@ -1,0 +1,27 @@
+{
+  "training_config": {
+    "device": "cuda",
+    "mixed_precision": true,
+    "num_workers": 2,
+    "batch_size": 256,
+    "games_per_iteration": 50,
+    "self_play_iterations": 20,
+    "mcts_simulations": 200,
+    "supervised_epochs": 10,
+    "evaluation_frequency": 5,
+    "save_frequency": 5,
+    "checkpoint_interval": 10
+  },
+  "kaggle_optimizations": {
+    "session_time_limit": 1800,
+    "checkpoint_frequency": 300,
+    "auto_resume": true,
+    "memory_optimization": true,
+    "gradient_checkpointing": true
+  },
+  "paths": {
+    "dataset_path": "/kaggle/input/arceus-chess-ai",
+    "working_path": "/kaggle/working",
+    "output_path": "/kaggle/working/outputs"
+  }
+}

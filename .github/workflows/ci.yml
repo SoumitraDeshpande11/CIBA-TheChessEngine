@@ -1,0 +1,248 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cuda: [11.0, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8]
+        compiler: [gcc-9, gcc-10, gcc-11, clang-10, clang-11, clang-12]
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up CUDA
+      uses: jwlawson/actions-setup-cuda@v1.7
+      with:
+        cuda-version: ${{ matrix.cuda }}
+
+    - name: Set up C++ compiler
+      uses: egor-tensin/setup-cpp@v1
+      with:
+        compiler: ${{ matrix.compiler }}
+
+    - name: Create build directory
+      run: mkdir build && cd build
+
+    - name: Configure CMake
+      run: |
+        cmake .. \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} \
+          -DCUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda-${{ matrix.cuda }} \
+          -DENABLE_SANITIZERS=ON \
+          -DENABLE_WARNINGS=ON
+
+    - name: Build
+      run: cmake --build . --config Release
+
+    - name: Run tests
+      run: ctest --output-on-failure
+
+    - name: Upload test results
+      uses: actions/upload-artifact@v2
+      if: always()
+      with:
+        name: test-results-${{ matrix.cuda }}-${{ matrix.compiler }}
+        path: build/Testing/**/*.xml
+
+  analyze:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Download test results
+      uses: actions/download-artifact@v2
+      with:
+        path: test-results
+
+    - name: Run static analysis
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cppcheck clang-tidy
+        cppcheck --enable=all --xml --xml-version=2 src/ 2> cppcheck-report.xml
+        clang-tidy src/*.cpp src/*.hpp -checks=* --export-fixes=clang-tidy-fixes.yml
+
+    - name: Run memory leak check
+      run: |
+        sudo apt-get install -y valgrind
+        cd build
+        valgrind --leak-check=full --xml=yes --xml-file=valgrind-report.xml ./nnue_test
+
+    - name: Upload static analysis results
+      uses: actions/upload-artifact@v2
+      with:
+        name: static-analysis
+        path: |
+          cppcheck-report.xml
+          clang-tidy-fixes.yml
+          build/valgrind-report.xml
+
+  benchmark:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up CUDA
+      uses: jwlawson/actions-setup-cuda@v1.7
+      with:
+        cuda-version: 11.8
+
+    - name: Run benchmarks
+      run: |
+        cd build
+        ./nnue_test --gtest_filter=*PerformanceBenchmark* --benchmark_format=json --benchmark_out=benchmark-results.json
+
+    - name: Generate benchmark visualization
+      run: |
+        pip install matplotlib pandas
+        python scripts/visualize_benchmarks.py build/benchmark-results.json
+
+    - name: Upload benchmark results
+      uses: actions/upload-artifact@v2
+      with:
+        name: benchmark-results
+        path: |
+          build/benchmark-results.json
+          build/benchmark-plots/
+
+  coverage:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up CUDA
+      uses: jwlawson/actions-setup-cuda@v1.7
+      with:
+        cuda-version: 11.8
+
+    - name: Set up code coverage
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y lcov
+
+    - name: Configure CMake with coverage
+      run: |
+        mkdir build-coverage
+        cd build-coverage
+        cmake .. \
+          -DCMAKE_BUILD_TYPE=Debug \
+          -DCMAKE_CXX_FLAGS="--coverage" \
+          -DCUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda-11.8
+
+    - name: Build with coverage
+      run: |
+        cd build-coverage
+        cmake --build . --config Debug
+
+    - name: Run tests with coverage
+      run: |
+        cd build-coverage
+        ctest --output-on-failure
+
+    - name: Generate coverage report
+      run: |
+        cd build-coverage
+        lcov --capture --directory . --output-file coverage.info
+        lcov --remove coverage.info '/usr/*' --output-file coverage.info
+        lcov --list coverage.info
+        genhtml coverage.info --output-directory coverage-report
+
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v2
+      with:
+        name: coverage-report
+        path: build-coverage/coverage-report
+
+  test-visualization:
+    needs: [build, benchmark, coverage]
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Download artifacts
+      uses: actions/download-artifact@v2
+      with:
+        path: artifacts
+
+    - name: Generate test report
+      run: |
+        pip install jinja2
+        python scripts/generate_test_report.py \
+          --test-results artifacts/test-results-*/*.xml \
+          --benchmark-results artifacts/benchmark-results/benchmark-results.json \
+          --coverage-report artifacts/coverage-report \
+          --output-dir test-report
+
+    - name: Update test history
+      run: |
+        pip install pandas matplotlib seaborn
+        python scripts/test_history.py \
+          --add-run \
+          --test-results test-report/summary.json \
+          --benchmark-results artifacts/benchmark-results/benchmark-results.json \
+          --coverage-results artifacts/coverage-report/coverage.info \
+          --commit-hash ${{ github.sha }} \
+          --generate-plots \
+          --output-dir test-history
+
+    - name: Upload test report and history
+      uses: actions/upload-artifact@v2
+      with:
+        name: test-reports
+        path: |
+          test-report/
+          test-history/
+
+  notify:
+    needs: [build, analyze, benchmark, coverage, test-visualization]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+    - name: Download test report and history
+      uses: actions/download-artifact@v2
+      with:
+        name: test-reports
+        path: test-reports
+
+    - name: Send notification
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          const report = JSON.parse(fs.readFileSync('test-reports/test-report/summary.json', 'utf8'));
+          const history = JSON.parse(fs.readFileSync('test-reports/test-history/statistics.json', 'utf8'));
+          
+          const message = `
+            CI Results for ${context.sha}:
+            - Build Status: ${report.build_status}
+            - Test Results: ${report.test_results}
+            - Coverage: ${report.coverage}%
+            - Performance: ${report.performance}
+            - Static Analysis: ${report.static_analysis}
+            
+            Test History:
+            - Success Rate: ${history.success_rate.toFixed(1)}%
+            - Coverage Trend: ${history.trend_coverage.toFixed(1)}%
+            - Performance Trend: ${history.trend_performance.toFixed(1)}ns
+            
+            Full reports:
+            - Test Report: ${report.report_url}
+            - History Report: test-reports/test-history/history_report.html
+          `;
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: message
+          }); 

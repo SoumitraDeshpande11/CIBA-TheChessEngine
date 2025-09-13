@@ -1,0 +1,3 @@
+# This file ensures the data directory is preserved when uploading to Kaggle
+# Training data will be generated and stored here during the training process
+# This file can be deleted once actual training data files are present
